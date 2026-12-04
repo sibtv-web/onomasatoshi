@@ -396,7 +396,64 @@
   }
 }
 
+// ニュース投稿内のチケットボタン
 
+// ボタンを囲む親要素（WordPressの縦並び設定をPC時のみ横並びに上書き）
+.wp-block-buttons.is-vertical:has(.ticket-btn) {
+  display: flex;
+  flex-direction: column; // SP時は縦並び
+  gap: 16px;              // ボタン同士の余白
+
+  @include bp-m {
+    flex-direction: row;  // PC時は横並び
+    justify-content: flex-start; 
+    flex-wrap: wrap;      // ボタンが増えた場合に折り返す
+  }
+}
+.ticket-btn {
+  width:73.06666666666666vw;
+  
+
+  @include bp-m {
+    width: 14.270833333333332vw;
+  }
+
+  a {
+    position: relative; // 擬似要素の基準点にする（必須）
+    display: flex;      // ボタン全体をクリック可能にし、文字を中央寄せ
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px 24px; // ボタンの高さ・余白（デザインに合わせて調整）
+    border-bottom: none !important;
+    background-color: #496ccc;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 5vw; // ボタンの右端からの距離（デザインに合わせて調整）
+      width: 6px;
+      height: 2px;
+      background-color: #EFEFEF;
+      transform-origin: right center; // 右端（先端）を軸に回転
+      @include bp-m{
+      right: 1.5625vw; // ボタンの右端からの距離（デザインに合わせて調整）
+      }
+    }
+
+    /* 上の線（右下がりに傾ける） */
+    &::before {
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    /* 下の線（右上がりに傾ける） */
+    &::after {
+      transform: translateY(-50%) rotate(-45deg);
+    }
+  }
+}
  /* =========================
      SNS SHARE
   ========================= */

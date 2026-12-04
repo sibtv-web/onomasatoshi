@@ -2268,6 +2268,65 @@ body.loading .hamburger {
   opacity: 0.6;
 }
 
+.wp-block-buttons.is-vertical:has(.ticket-btn) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .wp-block-buttons.is-vertical:has(.ticket-btn) {
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+.ticket-btn {
+  width: 73.0666666667vw;
+}
+@media (min-width: 768px) {
+  .ticket-btn {
+    width: 14.2708333333vw;
+  }
+}
+.ticket-btn a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 24px;
+  border-bottom: none !important;
+  background-color: #496ccc;
+}
+.ticket-btn a::before, .ticket-btn a::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 5vw;
+  width: 6px;
+  height: 2px;
+  background-color: #EFEFEF;
+  transform-origin: right center;
+}
+@media (min-width: 768px) {
+  .ticket-btn a::before, .ticket-btn a::after {
+    right: 1.5625vw;
+  }
+}
+.ticket-btn a {
+  /* 上の線（右下がりに傾ける） */
+}
+.ticket-btn a::before {
+  transform: translateY(-50%) rotate(45deg);
+}
+.ticket-btn a {
+  /* 下の線（右上がりに傾ける） */
+}
+.ticket-btn a::after {
+  transform: translateY(-50%) rotate(-45deg);
+}
+
 /* =========================
     SNS SHARE
  ========================= */
