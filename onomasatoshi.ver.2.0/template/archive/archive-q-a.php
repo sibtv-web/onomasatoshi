@@ -26,6 +26,7 @@
                 'posts_per_page' => 20,
                 'post_type'      => 'q-a',
                 'post_status'    => 'publish',
+                'orderby'        => 'date',                
                 'order'          => 'DESC',
                 'paged'          => $paged
               );
